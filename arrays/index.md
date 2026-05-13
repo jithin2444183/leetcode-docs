@@ -16,8 +16,6 @@ Problems involving array manipulation, traversal, and optimization.
 | # | Problem | Difficulty | Pattern |
 |---|---------|:----------:|---------|
 | 1 | [Two Sum](./two-sum) | 🟢 Easy | Hash Map |
-| 121 | [Best Time to Buy and Sell Stock](./best-time-to-buy-sell-stock) | 🟢 Easy | Sliding Window |
-| 238 | [Product of Array Except Self](./product-except-self) | 🟡 Medium | Prefix Sum |
 
 ---
 

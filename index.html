@@ -224,6 +224,66 @@ title: My LeetCode Solutions
       font-weight: 500;
     }
 
+    /* Search */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 1rem;
+    }
+    .search-wrap .search-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    #search {
+      width: 100%;
+      padding: 0.85rem 2.75rem 0.85rem 2.85rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    #search::placeholder { color: var(--text-muted); }
+    #search:focus {
+      border-color: rgba(255, 161, 22, 0.5);
+      box-shadow: 0 0 0 3px rgba(255, 161, 22, 0.12);
+    }
+    #search::-webkit-search-cancel-button { display: none; }
+    #search-clear {
+      position: absolute;
+      right: 0.65rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 26px;
+      height: 26px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, color 0.15s;
+    }
+    #search-clear:hover { background: rgba(255, 255, 255, 0.12); color: var(--text); }
+    .no-results {
+      text-align: center;
+      padding: 2rem 1rem !important;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
     /* Problems table */
     .problems {
       background: var(--card);
@@ -344,72 +404,22 @@ title: My LeetCode Solutions
     <section>
       <div class="section-title">Stats</div>
       <div class="stats">
-        <div class="stat"><div class="label">Total Solved</div><div class="value">10</div></div>
-        <div class="stat easy"><div class="label">Easy</div><div class="value">4</div></div>
-        <div class="stat medium"><div class="label">Medium</div><div class="value">5</div></div>
-        <div class="stat hard"><div class="label">Hard</div><div class="value">1</div></div>
+        <div class="stat"><div class="label">Total Solved</div><div class="value">1</div></div>
+        <div class="stat easy"><div class="label">Easy</div><div class="value">1</div></div>
+        <div class="stat medium"><div class="label">Medium</div><div class="value">0</div></div>
+        <div class="stat hard"><div class="label">Hard</div><div class="value">0</div></div>
       </div>
     </section>
 
     <section>
-      <div class="section-title">Topics</div>
-      <div class="topics">
-        <a class="topic" href="./arrays/">
-          <h3>Arrays</h3>
-          <div class="count"><strong>3</strong> problems</div>
-          <div class="tags">
-            <span class="tag">Two Pointer</span>
-            <span class="tag">Hash Map</span>
-            <span class="tag">Prefix Sum</span>
-          </div>
-        </a>
-        <a class="topic" href="./strings/">
-          <h3>Strings</h3>
-          <div class="count"><strong>2</strong> problems</div>
-          <div class="tags">
-            <span class="tag">Sliding Window</span>
-            <span class="tag">Anagram</span>
-          </div>
-        </a>
-        <a class="topic" href="./dynamic-programming/">
-          <h3>Dynamic Programming</h3>
-          <div class="count"><strong>2</strong> problems</div>
-          <div class="tags">
-            <span class="tag">Memoization</span>
-            <span class="tag">Tabulation</span>
-          </div>
-        </a>
-        <a class="topic" href="./graphs/">
-          <h3>Graphs</h3>
-          <div class="count"><strong>1</strong> problem</div>
-          <div class="tags">
-            <span class="tag">BFS</span>
-            <span class="tag">DFS</span>
-          </div>
-        </a>
-        <a class="topic" href="./trees/">
-          <h3>Trees</h3>
-          <div class="count"><strong>1</strong> problem</div>
-          <div class="tags">
-            <span class="tag">Recursion</span>
-            <span class="tag">DFS</span>
-          </div>
-        </a>
-        <a class="topic" href="./sliding-window/">
-          <h3>Sliding Window</h3>
-          <div class="count"><strong>1</strong> problem</div>
-          <div class="tags">
-            <span class="tag">Fixed Window</span>
-            <span class="tag">Variable Window</span>
-          </div>
-        </a>
+      <div class="section-title">Problems</div>
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input id="search" type="search" placeholder="Search problems by title, number, or pattern…" autocomplete="off" aria-label="Search problems">
+        <button id="search-clear" type="button" aria-label="Clear search" hidden>&times;</button>
       </div>
-    </section>
-
-    <section>
-      <div class="section-title">Recently Solved</div>
       <div class="problems">
-        <table>
+        <table id="problems-table">
           <thead>
             <tr>
               <th>#</th>
@@ -425,60 +435,9 @@ title: My LeetCode Solutions
               <td><span class="pill easy">Easy</span></td>
               <td class="pattern-tag">Hash Map</td>
             </tr>
-            <tr>
-              <td class="num">121</td>
-              <td><a href="./arrays/best-time-to-buy-sell-stock">Best Time to Buy and Sell Stock</a></td>
-              <td><span class="pill easy">Easy</span></td>
-              <td class="pattern-tag">Sliding Window</td>
-            </tr>
-            <tr>
-              <td class="num">238</td>
-              <td><a href="./arrays/product-except-self">Product of Array Except Self</a></td>
-              <td><span class="pill medium">Medium</span></td>
-              <td class="pattern-tag">Prefix Sum</td>
-            </tr>
-            <tr>
-              <td class="num">3</td>
-              <td><a href="./strings/longest-substring-without-repeating">Longest Substring Without Repeating</a></td>
-              <td><span class="pill medium">Medium</span></td>
-              <td class="pattern-tag">Sliding Window</td>
-            </tr>
-            <tr>
-              <td class="num">242</td>
-              <td><a href="./strings/valid-anagram">Valid Anagram</a></td>
-              <td><span class="pill easy">Easy</span></td>
-              <td class="pattern-tag">Hash Map</td>
-            </tr>
-            <tr>
-              <td class="num">70</td>
-              <td><a href="./dynamic-programming/climbing-stairs">Climbing Stairs</a></td>
-              <td><span class="pill easy">Easy</span></td>
-              <td class="pattern-tag">DP / Fibonacci</td>
-            </tr>
-            <tr>
-              <td class="num">322</td>
-              <td><a href="./dynamic-programming/coin-change">Coin Change</a></td>
-              <td><span class="pill medium">Medium</span></td>
-              <td class="pattern-tag">DP / BFS</td>
-            </tr>
-            <tr>
-              <td class="num">200</td>
-              <td><a href="./graphs/number-of-islands">Number of Islands</a></td>
-              <td><span class="pill medium">Medium</span></td>
-              <td class="pattern-tag">BFS / DFS</td>
-            </tr>
-            <tr>
-              <td class="num">104</td>
-              <td><a href="./trees/max-depth-binary-tree">Max Depth of Binary Tree</a></td>
-              <td><span class="pill easy">Easy</span></td>
-              <td class="pattern-tag">DFS / Recursion</td>
-            </tr>
-            <tr>
-              <td class="num">76</td>
-              <td><a href="./sliding-window/minimum-window-substring">Minimum Window Substring</a></td>
-              <td><span class="pill hard">Hard</span></td>
-              <td class="pattern-tag">Sliding Window</td>
-            </tr>
+          </tbody>
+          <tbody id="no-results-body" hidden>
+            <tr><td class="no-results" colspan="4">No problems match your search.</td></tr>
           </tbody>
         </table>
       </div>
@@ -503,5 +462,46 @@ title: My LeetCode Solutions
     </footer>
 
   </div>
+
+  <script>
+    (function () {
+      const input = document.getElementById('search');
+      const clearBtn = document.getElementById('search-clear');
+      const table = document.getElementById('problems-table');
+      const rows = Array.from(table.querySelectorAll('tbody:not(#no-results-body) tr'));
+      const noResults = document.getElementById('no-results-body');
+
+      function filter() {
+        const q = input.value.trim().toLowerCase();
+        clearBtn.hidden = q.length === 0;
+        let visible = 0;
+        rows.forEach(row => {
+          const text = row.textContent.toLowerCase();
+          const match = q === '' || text.includes(q);
+          row.style.display = match ? '' : 'none';
+          if (match) visible++;
+        });
+        noResults.hidden = visible !== 0;
+      }
+
+      input.addEventListener('input', filter);
+      clearBtn.addEventListener('click', () => {
+        input.value = '';
+        input.focus();
+        filter();
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== input) {
+          e.preventDefault();
+          input.focus();
+        } else if (e.key === 'Escape' && document.activeElement === input) {
+          input.value = '';
+          input.blur();
+          filter();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
