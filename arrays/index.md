@@ -16,6 +16,7 @@ Problems involving array manipulation, traversal, and optimization.
 | # | Problem | Difficulty | Pattern |
 |---|---------|:----------:|---------|
 | 1 | [Two Sum](./two-sum) | 🟢 Easy | Hash Map |
+| 217 | [Contains Duplicate](./contains-duplicate) | 🟢 Easy | Hash Set |
 
 ---
 

@@ -1,16 +1,8 @@
 ---
-layout: page
+layout: problem
 title: "Two Sum — #1"
----
-
-# Two Sum — #1
-
-[← Arrays](../) | [← Home](../../)
-
-**Difficulty:** 🟢 Easy
-**Topic:** Arrays
-**Pattern:** Hash Map
-
+difficulty: Easy
+pattern: Hash Map
 ---
 
 ## Problem
@@ -18,20 +10,17 @@ title: "Two Sum — #1"
 Given an array of integers `nums` and an integer `target`, return the indices of the two numbers that add up to `target`. Each input has exactly one solution and you may not use the same element twice.
 
 **Example:**
+
 ```
 Input:  nums = [2, 7, 11, 15], target = 9
 Output: [0, 1]
 ```
-
----
 
 ## Approach
 
 Use a hash map to store each number and its index as we iterate. For every number, check if its complement (`target - num`) already exists in the map. If yes, we found our pair.
 
 This avoids the brute-force O(n²) nested loop and solves it in a single pass.
-
----
 
 ## Solution
 
@@ -45,8 +34,6 @@ def twoSum(nums, target):
         seen[num] = i
 ```
 
----
-
 ## Complexity
 
 | | |
@@ -54,13 +41,9 @@ def twoSum(nums, target):
 | **Time** | O(n) — single pass through the array |
 | **Space** | O(n) — hash map stores up to n elements |
 
----
-
 ## Key Takeaway
 
 > Whenever you need to find a pair that satisfies a condition, reach for a **Hash Map** first. It trades space for time.
-
----
 
 ## Related Problems
 

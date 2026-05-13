@@ -340,36 +340,6 @@ title: My LeetCode Solutions
       color: var(--text-muted);
     }
 
-    /* Patterns cheatsheet */
-    .patterns {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.85rem;
-    }
-    .pattern {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1rem 1.25rem;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      transition: border-color 0.2s;
-    }
-    .pattern:hover { border-color: rgba(255, 161, 22, 0.3); }
-    .pattern .name {
-      font-weight: 600;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.9rem;
-      color: var(--accent);
-      flex-shrink: 0;
-      min-width: 140px;
-    }
-    .pattern .desc {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-    }
-
     /* Footer */
     footer {
       margin-top: 4rem;
@@ -385,7 +355,6 @@ title: My LeetCode Solutions
       .container { padding: 2.5rem 1rem 3rem; }
       .stats { grid-template-columns: repeat(2, 1fr); }
       .topics { grid-template-columns: 1fr; }
-      .patterns { grid-template-columns: 1fr; }
       .problems { font-size: 0.85rem; }
       .problems th, .problems td { padding: 0.7rem 0.85rem; }
       .problems .num { width: 40px; }
@@ -404,8 +373,8 @@ title: My LeetCode Solutions
     <section>
       <div class="section-title">Stats</div>
       <div class="stats">
-        <div class="stat"><div class="label">Total Solved</div><div class="value">1</div></div>
-        <div class="stat easy"><div class="label">Easy</div><div class="value">1</div></div>
+        <div class="stat"><div class="label">Total Solved</div><div class="value">2</div></div>
+        <div class="stat easy"><div class="label">Easy</div><div class="value">2</div></div>
         <div class="stat medium"><div class="label">Medium</div><div class="value">0</div></div>
         <div class="stat hard"><div class="label">Hard</div><div class="value">0</div></div>
       </div>
@@ -435,25 +404,17 @@ title: My LeetCode Solutions
               <td><span class="pill easy">Easy</span></td>
               <td class="pattern-tag">Hash Map</td>
             </tr>
+            <tr>
+              <td class="num">217</td>
+              <td><a href="./arrays/contains-duplicate">Contains Duplicate</a></td>
+              <td><span class="pill easy">Easy</span></td>
+              <td class="pattern-tag">Hash Set</td>
+            </tr>
           </tbody>
           <tbody id="no-results-body" hidden>
             <tr><td class="no-results" colspan="4">No problems match your search.</td></tr>
           </tbody>
         </table>
-      </div>
-    </section>
-
-    <section>
-      <div class="section-title">Patterns Cheatsheet</div>
-      <div class="patterns">
-        <div class="pattern"><span class="name">Hash Map</span><span class="desc">Find pairs, frequency count, O(1) lookup</span></div>
-        <div class="pattern"><span class="name">Two Pointer</span><span class="desc">Sorted arrays, find pairs summing to target</span></div>
-        <div class="pattern"><span class="name">Sliding Window</span><span class="desc">Subarray/substring with a constraint</span></div>
-        <div class="pattern"><span class="name">BFS</span><span class="desc">Shortest path, level-order traversal</span></div>
-        <div class="pattern"><span class="name">DFS</span><span class="desc">Explore all paths, tree traversal</span></div>
-        <div class="pattern"><span class="name">DP</span><span class="desc">Overlapping subproblems, optimal substructure</span></div>
-        <div class="pattern"><span class="name">Prefix Sum</span><span class="desc">Range sum queries, subarray sums</span></div>
-        <div class="pattern"><span class="name">Kadane's</span><span class="desc">Maximum subarray sum in O(n)</span></div>
       </div>
     </section>
 
