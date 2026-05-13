@@ -1,0 +1,16 @@
+title: My LeetCode Solutions
+description: Personal reference for coding interview prep — organized by topic and pattern.
+theme: minima
+
+plugins:
+  - jekyll-relative-links
+
+relative_links:
+  enabled: true
+  collections: true
+
+markdown: kramdown
+highlighter: rouge
+
+kramdown:
+  syntax_highlighter: rouge
