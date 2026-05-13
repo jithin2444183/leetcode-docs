@@ -44,8 +44,3 @@ def twoSum(nums, target):
 ## Key Takeaway
 
 > Whenever you need to find a pair that satisfies a condition, reach for a **Hash Map** first. It trades space for time.
-
-## Related Problems
-
-- [#167 Two Sum II](https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/) — sorted array variant, use two pointers
-- [#15 3Sum](https://leetcode.com/problems/3sum/) — extend this idea to three numbers

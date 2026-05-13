@@ -8,6 +8,14 @@ title: My LeetCode Solutions
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>My LeetCode Solutions</title>
+  <script>
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem('theme'); } catch (e) {}
+      var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.documentElement.setAttribute('data-theme', stored || (prefersLight ? 'light' : 'dark'));
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -27,6 +35,28 @@ title: My LeetCode Solutions
       --hard: #ff375f;
       --grad: linear-gradient(135deg, #6366f1 0%, #ec4899 50%, #ffa116 100%);
       --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --row-hover: rgba(255, 255, 255, 0.025);
+      --tag-bg: rgba(255, 255, 255, 0.04);
+      --header-bg: rgba(0, 0, 0, 0.2);
+    }
+
+    [data-theme="light"] {
+      --bg: #f7f8fc;
+      --bg-soft: #eef1f8;
+      --card: #ffffff;
+      --card-hover: #f7f8fc;
+      --border: #e2e6f1;
+      --text: #1a1f3a;
+      --text-muted: #5a6280;
+      --accent: #e08800;
+      --accent-soft: rgba(224, 136, 0, 0.10);
+      --easy: #00a895;
+      --medium: #b87900;
+      --hard: #d92f4d;
+      --shadow: 0 6px 20px rgba(20, 30, 80, 0.08);
+      --row-hover: rgba(20, 30, 80, 0.025);
+      --tag-bg: rgba(20, 30, 80, 0.04);
+      --header-bg: rgba(20, 30, 80, 0.03);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -50,7 +80,42 @@ title: My LeetCode Solutions
         radial-gradient(circle at 50% 90%, rgba(255, 161, 22, 0.10), transparent 40%);
       pointer-events: none;
       z-index: 0;
+      transition: background 0.3s;
     }
+    [data-theme="light"] body::before {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(99, 102, 241, 0.07), transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(236, 72, 153, 0.05), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(255, 161, 22, 0.06), transparent 40%);
+    }
+
+    /* Theme toggle */
+    .theme-toggle {
+      position: fixed;
+      top: 1.25rem;
+      right: 1.25rem;
+      z-index: 100;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s, border-color 0.2s, color 0.2s, background 0.2s;
+      box-shadow: var(--shadow);
+    }
+    .theme-toggle:hover {
+      transform: scale(1.08);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .theme-toggle svg { width: 18px; height: 18px; }
+    [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+    [data-theme="light"] .theme-toggle .icon-sun { display: none; }
 
     .container {
       max-width: 1100px;
@@ -266,7 +331,7 @@ title: My LeetCode Solutions
       height: 26px;
       border: none;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.06);
+      background: var(--tag-bg);
       color: var(--text-muted);
       font-size: 1.1rem;
       line-height: 1;
@@ -276,7 +341,7 @@ title: My LeetCode Solutions
       justify-content: center;
       transition: background 0.15s, color 0.15s;
     }
-    #search-clear:hover { background: rgba(255, 255, 255, 0.12); color: var(--text); }
+    #search-clear:hover { background: var(--card-hover); color: var(--text); }
     .no-results {
       text-align: center;
       padding: 2rem 1rem !important;
@@ -300,7 +365,7 @@ title: My LeetCode Solutions
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--text-muted);
-      background: rgba(0, 0, 0, 0.2);
+      background: var(--header-bg);
       border-bottom: 1px solid var(--border);
     }
     .problems td {
@@ -310,7 +375,7 @@ title: My LeetCode Solutions
     }
     .problems tr:last-child td { border-bottom: none; }
     .problems tr { transition: background 0.15s; }
-    .problems tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
+    .problems tbody tr:hover { background: var(--row-hover); }
     .problems .num {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.85rem;
@@ -362,6 +427,10 @@ title: My LeetCode Solutions
   </style>
 </head>
 <body>
+  <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle theme">
+    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+  </button>
   <div class="container">
 
     <header class="hero">
@@ -425,6 +494,15 @@ title: My LeetCode Solutions
   </div>
 
   <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      btn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+      });
+    })();
+
     (function () {
       const input = document.getElementById('search');
       const clearBtn = document.getElementById('search-clear');

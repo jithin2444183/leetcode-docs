@@ -47,8 +47,3 @@ def containsDuplicate(nums):
 ## Key Takeaway
 
 > When you need to know "have I seen this before?", a **hash set** is the right tool. Short-circuit early when possible instead of building the full set.
-
-## Related Problems
-
-- [#219 Contains Duplicate II](https://leetcode.com/problems/contains-duplicate-ii/) — adds a distance constraint
-- [#287 Find the Duplicate Number](https://leetcode.com/problems/find-the-duplicate-number/) — same idea, tighter constraints
